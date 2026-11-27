@@ -147,6 +147,8 @@ begin
         DocNode := nil;
       if Assigned(XMLDoc) then
         FreeAndNil(XMLDoc);
+      if Assigned(XMLStream) then
+        FreeAndNil(XMLStream);
     end;
     AuditLogger.LogLine('ExecuteStatement');
     AuditLogger.LogLine(String(SQL));
