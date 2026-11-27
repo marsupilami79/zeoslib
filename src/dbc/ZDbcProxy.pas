@@ -362,6 +362,7 @@ var
   MyDbInfo: WideString;
   WsUrl: String; // Webservice URL
   TofuPubKeys: String;
+  MaxAge: Integer;
 begin
   if not Closed then
     Exit;
@@ -382,6 +383,10 @@ begin
     TofuPubKeys := URL.Properties.Values[ConnProps_TofuPubKeys];
     PropList := PropList + LineEnding + 'TofuPubKeys=' + {$IFNDEF UNICODE}UTF8Decode({$ENDIF}TofuPubKeys{$IFNDEF UNICODE}){$ENDIF};
   end;
+
+  MaxAge := StrToIntDef(URL.Properties.Values['maxage'], 0);
+  if MaxAge > 0 then
+    PropList := PropList + UnicodeString(LineEnding + 'maxage=' + SysUtils.IntToStr(MaxAge));
 
   FConnIntf.Connect(WideString(User), WideString(Password), WideString(WsUrl), WideString(Database), PropList, MyDbInfo);
 

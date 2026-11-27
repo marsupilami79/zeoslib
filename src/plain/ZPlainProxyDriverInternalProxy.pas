@@ -69,7 +69,7 @@ implementation
 
 {$IF DEFINED(ENABLE_PROXY) AND DEFINED(ENABLE_INTERNAL_PROXY)}
 
-uses SysUtils, ZClasses, {$IFNDEF NO_SAFECALL}ActiveX, ComObj,{$ENDIF} SOAPHTTPClient, ZExceptions, SOAPHTTPTrans, Types {$IFDEF HAVE_UNIT_URLCLIENT}, Net.URLClient, Net.HttpClient, System.Net.HttpClientComponent, ZLib{$ENDIF HAVE_UNIT_URLCLIENT}, Math;
+uses SysUtils, ZClasses, {$IFNDEF NO_SAFECALL}ActiveX, ComObj,{$ENDIF} SOAPHTTPClient, ZExceptions, SOAPHTTPTrans, Types {$IFDEF HAVE_UNIT_URLCLIENT}, Net.URLClient, Net.HttpClient, System.Net.HttpClientComponent, ZLib, System.NetConsts{$ENDIF HAVE_UNIT_URLCLIENT}, Math;
 
 type
   TZDbcProxy = class(TInterfacedObject, IZDbcProxy{$IFNDEF NO_SAFECALL}, ISupportErrorInfo{$ENDIF})
