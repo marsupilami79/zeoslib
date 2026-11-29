@@ -51,15 +51,17 @@ end;
 
 procedure StopServer;
 begin
+  Logger.Debug('Freeing CleanupThread');
   if Assigned(CleanupThread) then begin
     CleanupThread.Terminate;
     CleanupThread.WaitFor;
     FreeAndNil(CleanupThread);
   end;
+  Logger.Debug('Freeing ConnectionManager');
   if Assigned(ConnectionManager) then
     FreeAndNil(ConnectionManager);
-  if Assigned(ConfigManager) then
-    FreeAndNil(ConfigManager);
+  Logger.Debug('Freeing ConfigManager');
+  ConfigManager := Nil;
 end;
 
 function CreateAppObject: TwstFPHttpsListener;
