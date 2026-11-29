@@ -101,7 +101,16 @@ begin
 end;
 
 destructor TDbcProxyConnectionManager.Destroy;
+var
+  x: Integer;
+  Conn: TDbcProxyConnection;
 begin
+  for x := List.Count - 1 downto 0 do begin
+    Conn := List.Items[x];
+    List.Delete(x);
+    Conn.ZeosConnection.Close;
+    FreeAndNil(Conn);
+  end;
   if Assigned(Synchronizer) then
     FreeAndNil(Synchronizer);
   if Assigned(List) then

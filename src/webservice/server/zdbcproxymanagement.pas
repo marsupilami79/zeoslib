@@ -122,6 +122,7 @@ end;
 
 destructor TDbcProxyConnection.Destroy;
 begin
+  FZeosConnection := nil;
   if Assigned(FCriticalSection) then
     FreeAndNil(FCriticalSection);
   inherited;
