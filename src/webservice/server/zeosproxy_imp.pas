@@ -731,10 +731,15 @@ Begin
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     Result := TStringArray.Create;
-    Result.SetLength(Statements.Length);
-    for x := 0 to Statements.Length - 1 do begin
-      Desc := Statements.Item[x];
-      Result.Item[x] := ExecuteSingleStmt(ZeosConnection, Desc.SQL, Desc.Parameters, Desc.MaxRows);
+    try
+      Result.SetLength(Statements.Length);
+      for x := 0 to Statements.Length - 1 do begin
+        Desc := Statements.Item[x];
+        Result.Item[x] := ExecuteSingleStmt(ZeosConnection, Desc.SQL, Desc.Parameters, Desc.MaxRows);
+      end;
+    except
+      FreeAndNil(Result);
+      raise;
     end;
   finally
     Unlock;
