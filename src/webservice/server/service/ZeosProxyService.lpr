@@ -57,9 +57,24 @@ Uses
 {$ENDIF}{$ENDIF}
   DaemonApp, lazdaemonapp, ZeosProxyMapperUnit, zeosproxyunit,
   DbcProxyUtils, ZDbcProxyManagement, DbcProxyFileLogger,
-  DbcProxyLdapSecurityModule, dbcproxycertstore;
+  DbcProxyLdapSecurityModule, dbcproxycertstore,
+  SysUtils;
 
+var
+  HeapTraceFile: String;
 begin
+  {$IF NOT DEFINED(ENABLE_DEBUG_SETTINGS) AND NOT DEFINED(WINDOWS)}
+  HeapTraceFile := '/var/log/zeos-heaptrace-' + FormatDateTime('YYYYMMDDHHNNSS', Now) + '.txt';
+  {$ELSE}
+  HeapTraceFile := ExtractFilePath(ParamStr(0)) + 'zeos-heaptrace-' + FormatDateTime('YYYYMMDDHHNNSS', Now) + '.txt';
+  {$IFEND}
+  {$if declared(UseHeapTrace)}
+  Writeln('[Debug] Heap Trace File: ' + HeapTraceFile);
+  SetHeapTraceOutput(HeapTraceFile);
+  {$ELSE}
+  Writeln('[Debug] Not Enabling Heap Trace...');
+  {$ENDIF}
+
   SetMultiByteConversionCodePage(65001);
   Application.Title:='Zeos Web Service Proxy Server';
   Application.Initialize;
