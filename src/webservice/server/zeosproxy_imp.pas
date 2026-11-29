@@ -209,7 +209,7 @@ Begin
     OutProperties := UnicodeString(encodeConnectionProperties(Connection));
     Connection.Open;
     DbInfo := UnicodeString(encodeDatabaseInfo(Connection));
-    if Assigned(zeosproxy_cbor_imp.CborImp) then;
+    if Assigned(zeosproxy_cbor_imp.CborImp) then
       OutProperties := OutProperties + LineEnding + 'proxy_supportscborquery=true';
     MaxAge := StrToIntDef(PropertiesList.Values['maxage'], 0);
     if MaxAge < 0 then
@@ -224,8 +224,6 @@ Begin
     FreeAndNil(PropertiesList);
     Connection := nil;
   end;
-
-
 End;
 
 procedure TZeosProxy_ServiceImp.Disconnect(
