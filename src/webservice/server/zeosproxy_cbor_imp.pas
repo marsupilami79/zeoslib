@@ -101,29 +101,36 @@ begin
         raise Exception.Create('No PARAMS node found!');}
 
       SQL := UTF8Encode(SQLNode.TextContent);
-      Statement := ZeosConnection.PrepareStatementWithParams(SQL, nil);
-      if Assigned(ParamsNode) then
-        decodeParameters(ParamsNode, Statement);
-      AResponse.ContentType := 'application/cbor';
-      Res := TMemoryStream.Create;
       try
-        if UseDeflate then
-          TargetStream := Tcompressionstream.create(cldefault, Res, true)
-        else
-          TargetStream := Res;
-        if Statement.ExecutePrepared then begin
-          ResultSet := Statement.GetResultSet;
-          if Assigned(ResultSet) then begin
-            encodeResultSet(ResultSet, TargetStream);
-          end else begin
+        Statement := ZeosConnection.PrepareStatementWithParams(SQL, nil);
+        if Assigned(ParamsNode) then
+          decodeParameters(ParamsNode, Statement);
+        AResponse.ContentType := 'application/cbor';
+        Res := TMemoryStream.Create;
+        try
+          if UseDeflate then
+            TargetStream := Tcompressionstream.create(cldefault, Res, true)
+          else
+            TargetStream := Res;
+          if Statement.ExecutePrepared then begin
+            ResultSet := Statement.GetResultSet;
+            if Assigned(ResultSet) then begin
+              encodeResultSet(ResultSet, TargetStream);
+            end else begin
+              encodeChangedRows(Statement.GetUpdateCount, TargetStream);
+            end;
+          end else
             encodeChangedRows(Statement.GetUpdateCount, TargetStream);
-          end;
-        end else
-          encodeChangedRows(Statement.GetUpdateCount, TargetStream);
 
-        if UseDeflate then begin
-          FreeAndNil(TargetStream);
-          AResponse.ContentEncoding := 'deflate';
+          if UseDeflate then begin
+            FreeAndNil(TargetStream);
+            AResponse.ContentEncoding := 'deflate';
+          end;
+        finally
+          if Assigned(ResultSet) then
+            ResultSet := nil;
+          if Assigned(Statement) then
+            Statement := nil;
         end;
       except
         if UseDeflate then
@@ -135,10 +142,6 @@ begin
     finally
       Unlock;
 
-      if Assigned(ResultSet) then
-        ResultSet := nil;
-      if Assigned(Statement) then
-        Statement := nil;
       if Assigned(ParamsNode) then
         ParamsNode := nil;
       if Assigned(SQLNode) then
