@@ -103,6 +103,8 @@ begin
       SQL := UTF8Encode(SQLNode.TextContent);
       try
         Statement := ZeosConnection.PrepareStatementWithParams(SQL, nil);
+        Statement.SetResultSetConcurrency(rcReadOnly);
+        Statement.SetResultSetType(rtForwardOnly);
         if Assigned(ParamsNode) then
           decodeParameters(ParamsNode, Statement);
         AResponse.ContentType := 'application/cbor';
