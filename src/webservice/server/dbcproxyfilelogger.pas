@@ -8,7 +8,7 @@ uses
   {$IFDEF WINDOWS}Windows,{$ENDIF}Classes, SysUtils, SyncObjs;
 
 type
-  TMessageLevel = (mlDebug, mlInfo, mlError, mlWarning);
+  TMessageLevel = (mlDebug, mlInfo, mlWarning, mlError);
 
   TDbcProxyLogger = class
     protected
@@ -60,25 +60,25 @@ implementation
 
 procedure TDbcProxyWritelnLogger.Error(MessageStr: String);
 begin
-  if FMinMessageLevel >= mlError then
+  if FMinMessageLevel <= mlError then
     Log('Error: ' + MessageStr);
 end;
 
 procedure TDbcProxyWritelnLogger.Warning(MessageStr: String);
 begin
-  if FMinMessageLevel >= mlWarning then
+  if FMinMessageLevel <= mlWarning then
     Log('Warning: ' + MessageStr);
 end;
 
 procedure TDbcProxyWritelnLogger.Info(MessageStr: String);
 begin
-  if FMinMessageLevel >= mlInfo then
+  if FMinMessageLevel <= mlInfo then
     Log('Info: ' + MessageStr);
 end;
 
 procedure TDbcProxyWritelnLogger.Debug(MessageStr: String);
 begin
-  if FMinMessageLevel >= mlDebug then
+  if FMinMessageLevel <= mlDebug then
     Log('Debug: ' + MessageStr);
 end;
 
