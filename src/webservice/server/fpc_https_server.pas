@@ -229,6 +229,7 @@ var
 begin
   try
     locObject := TFPWorkerObject(FWorkerObject.GetObject());
+    FOnNotifyMessage(Self,'locObject.Start...');
     locObject.Start();
   except
     on e : Exception do begin
@@ -237,6 +238,7 @@ begin
       raise;
     end;
   end;
+  FOnNotifyMessage(Self,'ServerListenerThread stopped.');
 end;
 
 { TFPWorkerObject }
@@ -435,8 +437,10 @@ end;
 
 procedure TFPWorkerObject.Start();
 begin
-  if not FHTTPServerObject.Active then
+  if not FHTTPServerObject.Active then begin
+    FHTTPServerObject.AcceptIdleTimeout := 100;
     FHTTPServerObject.Active := True;
+  end;
 end;
 
 procedure TFPWorkerObject.Stop();
