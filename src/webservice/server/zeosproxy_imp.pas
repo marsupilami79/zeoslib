@@ -313,11 +313,14 @@ var
   Statement: IZPreparedStatement;
   ResultSet: IZResultSet;
   ResultStr: String;
+  UTF8Params: String;
 begin
   try
     Statement := Connection.PrepareStatementWithParams(UTF8Encode(SQL), nil);
-    if Parameters <> '' then
-      DecodeParameters(UTF8Encode(Parameters), Statement);
+    if Parameters <> '' then begin
+      UTF8Params := UTF8Encode(Parameters);
+      DecodeParameters(UTF8Params, Statement);
+    end;
     Statement.SetResultSetConcurrency(rcReadOnly);
     Statement.SetResultSetType(rtForwardOnly);
     if Statement.ExecutePrepared then begin
