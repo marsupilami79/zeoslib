@@ -2848,6 +2848,7 @@ begin
         end;
       end;
   finally
+    TableColumns := nil;
     Connection := nil;
     Analyser := nil;
     Tokenizer := nil;
