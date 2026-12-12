@@ -725,13 +725,11 @@ function TZeosProxy_ServiceImp.StartTransaction(
   const  ConnectionID : UnicodeString
 ):integer;
 Begin
-  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     Result := ZeosConnection.StartTransaction;
   finally
     Unlock;
-    ResultSet := nil;
   end;
   AuditLogger.LogLine('StartTransaction');
 End;
