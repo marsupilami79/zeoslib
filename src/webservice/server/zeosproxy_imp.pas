@@ -374,6 +374,7 @@ var
   ResultSet: IZResultSet;
   TypesArray: Array of String;
 Begin
+  ResultSet := nil;
   SetLength(TypesArray, 0);
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
@@ -382,6 +383,7 @@ Begin
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetTables');
 End;
@@ -392,12 +394,14 @@ function TZeosProxy_ServiceImp.GetSchemas(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetSchemas;
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetSchemas');
 End;
@@ -408,12 +412,14 @@ function TZeosProxy_ServiceImp.GetCatalogs(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetCatalogs;
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetCatalogs');
 End;
@@ -424,12 +430,14 @@ function TZeosProxy_ServiceImp.GetTableTypes(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetTableTypes;
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetTableTypes');
 End;
@@ -444,12 +452,14 @@ function TZeosProxy_ServiceImp.GetColumns(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetColumns(UTF8Encode(Catalog), UTF8Encode(SchemaPattern), UTF8Encode(TableNamePattern), UTF8Encode(ColumnNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
-    Unlock;;
+    Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetColumns');
 End;
@@ -463,12 +473,14 @@ function TZeosProxy_ServiceImp.GetTablePrivileges(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetTablePrivileges(UTF8Encode(Catalog), UTF8Encode(SchemaPattern), UTF8Encode(TableNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetTablePrivileges');
 End;
@@ -483,12 +495,14 @@ function TZeosProxy_ServiceImp.GetColumnPrivileges(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetColumnPrivileges(UTF8Encode(Catalog), UTF8Encode(Schema), UTF8Encode(Table), UTF8Encode(ColumnNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetColumnPrivileges');
 End;
@@ -502,12 +516,14 @@ function TZeosProxy_ServiceImp.GetPrimaryKeys(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetPrimaryKeys(UTF8Encode(Catalog), UTF8Encode(Schema), UTF8Encode(Table));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetPrimaryKeys');
 End;
@@ -521,12 +537,14 @@ function TZeosProxy_ServiceImp.GetImportedKeys(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetImportedKeys(UTF8Encode(Catalog), UTF8Encode(Schema), UTF8Encode(Table));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetImportedKeys');
 End;
@@ -540,12 +558,14 @@ function TZeosProxy_ServiceImp.GetExportedKeys(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetExportedKeys(UTF8Encode(Catalog), UTF8Encode(Schema), UTF8Encode(Table));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetExportedKeys');
 End;
@@ -562,12 +582,14 @@ function TZeosProxy_ServiceImp.GetCrossReference(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetCrossReference(UTF8Encode(PrimaryCatalog), UTF8Encode(PrimarySchema), UTF8Encode(PrimaryTable), UTF8Encode(ForeignCatalog), UTF8Encode(ForeignSchema), UTF8Encode(ForeignTable));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetCrossReference');
 End;
@@ -583,12 +605,14 @@ function TZeosProxy_ServiceImp.GetIndexInfo(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetIndexInfo(UTF8Encode(Catalog), UTF8Encode(Schema), UTF8Encode(Table), Unique, Approximate);
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetIndexInfo');
 End;
@@ -602,12 +626,14 @@ function TZeosProxy_ServiceImp.GetSequences(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetSequences(UTF8Encode(Catalog), UTF8Encode(SchemaPattern), UTF8Encode(SequenceNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetSequences');
 End;
@@ -622,12 +648,14 @@ function TZeosProxy_ServiceImp.GetTriggers(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetTriggers(UTF8Encode(Catalog), UTF8Encode(SchemaPattern), UTF8Encode(TableNamePattern), UTF8Encode(TriggerNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetTriggers');
 End;
@@ -641,12 +669,14 @@ function TZeosProxy_ServiceImp.GetProcedures(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetProcedures(UTF8Encode(Catalog), UTF8Encode(SchemaPattern), UTF8Encode(ProcedureNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetProcedures');
 End;
@@ -661,12 +691,14 @@ function TZeosProxy_ServiceImp.GetProcedureColumns(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetProcedureColumns(UTF8Encode(Catalog), UTF8Encode(SchemaPattern), UTF8Encode(ProcedureNamePattern), UTF8Encode(ColumnNamePattern));
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetProcedureColumns');
 End;
@@ -677,12 +709,14 @@ function TZeosProxy_ServiceImp.GetCharacterSets(
 var
   ResultSet: IZResultSet;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(UTF8Encode(ConnectionID)) do
   try
     ResultSet := ZeosConnection.GetMetadata.GetCharacterSets;
     Result := UnicodeString(ZXmlEncodeResultSet(ResultSet));
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('GetCharacterSets');
 End;
@@ -691,11 +725,13 @@ function TZeosProxy_ServiceImp.StartTransaction(
   const  ConnectionID : UnicodeString
 ):integer;
 Begin
+  ResultSet := nil;
   with ConnectionManager.LockConnection(Utf8Encode(ConnectionID)) do
   try
     Result := ZeosConnection.StartTransaction;
   finally
     Unlock;
+    ResultSet := nil;
   end;
   AuditLogger.LogLine('StartTransaction');
 End;
