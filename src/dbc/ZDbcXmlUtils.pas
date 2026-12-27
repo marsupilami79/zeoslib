@@ -266,7 +266,7 @@ var
   MD: IZResultSetMetadata;
   Rows: TStringList;
 begin
-  {$IFDEF FPC}CF := [];{$ENDIF} // this leads to problems on older Delphis
+  {$IFDEF FPC}CF := nil;{$ENDIF} // this leads to problems on older Delphis
   if RS.GetType <> rtForwardOnly then
     RS.MoveAbsolute(0);
   if not RS.IsAfterLast then begin
